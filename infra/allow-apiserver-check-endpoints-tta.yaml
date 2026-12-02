@@ -1,0 +1,15 @@
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: allow-apiserver-check-endpoints-tta
+  namespace: openshift-apiserver
+spec:
+  podSelector:
+    matchLabels:
+      apiserver: "true"
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 17698
+  policyTypes:
+    - Ingress

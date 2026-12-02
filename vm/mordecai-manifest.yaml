@@ -1,0 +1,94 @@
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  annotations:
+    kubemacpool.io/transaction-timestamp: "2026-11-30T18:23:05.962636981Z"
+    kubevirt.io/latest-observed-api-version: v1
+    kubevirt.io/storage-observed-api-version: v1
+  labels:
+    vm.openshift.io/folder: ""
+  name: mordecai
+  namespace: virtual-machines
+spec:
+  dataVolumeTemplates:
+  - metadata:
+      name: mordecai-volume
+    spec:
+      sourceRef:
+        kind: DataSource
+        name: fedora
+        namespace: openshift-virtualization-os-images
+      storage:
+        resources:
+          requests:
+            storage: 30Gi
+        storageClassName: nfs-csi
+  instancetype:
+    kind: VirtualMachineClusterInstancetype
+    name: u1.2xmedium
+  preference:
+    name: fedora
+  runStrategy: Halted
+  template:
+    metadata:
+      annotations:
+        kubevirt.io/pci-topology-version: v3
+      labels:
+        network.kubevirt.io/headlessService: headless
+        vm.kubevirt.io/name: mordecai
+    spec:
+      accessCredentials:
+      - sshPublicKey:
+          source:
+            secret:
+              secretName: id-ed25519
+      architecture: amd64
+      domain:
+        devices:
+          autoattachPodInterface: false
+          disks:
+          - bootOrder: 1
+            name: rootdisk
+          - disk:
+              bus: virtio
+            name: cloudinitdisk
+          interfaces:
+          - macAddress: 02:92:de:12:ff:a0
+            model: virtio
+            name: vlan10
+            state: up
+          - macAddress: 02:92:de:4c:a5:d0
+            model: virtio
+            name: vlan20
+            state: up
+          - macAddress: 02:92:de:91:57:b2
+            model: virtio
+            name: cluster
+            state: up
+        firmware:
+          serial: 3a1e266b-29a1-4931-9668-daa4b894eda8
+          uuid: 6b3c1eff-ff26-47ff-b367-e8e1f8800beb
+        machine:
+          type: pc-q35-rhel9.6.0
+      networks:
+      - multus:
+          networkName: vlan10
+        name: vlan10
+      - multus:
+          networkName: vlan20
+        name: vlan20
+      - name: cluster
+      subdomain: headless
+      volumes:
+      - dataVolume:
+          name: mordecai-volume
+        name: rootdisk
+      - cloudInitNoCloud:
+          userData: |
+            #cloud-config
+            chpasswd:
+              expire: false
+            password: dragass
+            user: troy
+            runcmd: []
+        name: cloudinitdisk

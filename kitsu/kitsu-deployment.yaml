@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: kitsu
+  name: kitsu
+  namespace: kitsu
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      deployment: kitsu
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        deployment: kitsu
+    spec:
+      containers:
+      - env:
+        - name: DB_HOST
+          value: postgresql.postgresql.svc.cluster.local
+        - name: DB_PASSWORD
+          value: dragass
+        - name: SECRET_KEY
+          value: c66452a618872a86eb112572831a011414d3bfff6e948c42853568e459e979dc
+        image: cgwire/cgwire@sha256:7551c50abc479425b6a19ff6744db39470e476d63c6cd956f0ae462e505738a6
+        imagePullPolicy: IfNotPresent
+        name: kitsu
+        ports:
+        - containerPort: 1080
+          protocol: TCP
+        - containerPort: 80
+          protocol: TCP
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /opt/zou/previews
+          name: kitsu-data
+          subPath: previews
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: kitsu-data
+        persistentVolumeClaim:
+          claimName: kitsu-data

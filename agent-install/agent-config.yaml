@@ -1,0 +1,9 @@
+apiVersion: v1beta1
+kind: AgentConfig
+
+metadata:
+  name: ocp
+
+# ip address for porter.ocp.ankersen.org
+rendezvousIP: 2600:1702:4fc0:12af::10:22
+#rendezvousIP: 192.168.20.22

@@ -1,0 +1,44 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: apps-ocp-ankersen-org-certificate
+  namespace: openshift-ingress
+spec:
+  commonName: apps.ocp.ankersen.org
+  dnsNames:
+    - "apps.ocp.ankersen.org"
+    - "*.apps.ocp.ankersen.org"
+    - "*.ankersen.org"
+  secretName: apps-ocp-ankersen-org-tls
+  isCA: false
+  privateKey:
+    algorithm: ECDSA
+    rotationPolicy: Always
+    size: 384
+  issuerRef:
+    group: cert-manager.io
+    name: letsencrypt-cluster-issuer
+    kind: ClusterIssuer
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: api-ocp-ankersen-org-certificate
+  namespace: openshift-config
+spec:
+  commonName: api.ocp.ankersen.org
+  dnsNames:
+    - "api.ocp.ankersen.org"
+    - "*.ankersen.org"
+  secretName: api-ocp-ankersen-org-tls
+  isCA: false
+  privateKey:
+    algorithm: ECDSA
+    rotationPolicy: Always
+    size: 384
+  issuerRef:
+    group: cert-manager.io
+    name: letsencrypt-cluster-issuer
+    kind: ClusterIssuer    

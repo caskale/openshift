@@ -1,0 +1,80 @@
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  annotations:
+    kubemacpool.io/transaction-timestamp: "2026-07-22T00:24:10.26062592Z"
+    kubevirt.io/latest-observed-api-version: v1
+    kubevirt.io/storage-observed-api-version: v1
+  name: archlinux
+  namespace: virtual-machines
+spec:
+  dataVolumeTemplates:
+  - metadata:
+      name: archlinux-volume
+    spec:
+      sourceRef:
+        kind: DataSource
+        name: archlinux-iso
+        namespace: virtual-machines
+      storage:
+        accessModes:
+        - ReadWriteMany
+        resources:
+          requests:
+            storage: 30Gi
+        storageClassName: nfs-csi
+        volumeMode: Filesystem
+  instancetype:
+    name: u1.2xmedium
+  preference:
+    kind: VirtualMachineClusterPreference
+    name: linux.efi
+  runStrategy: RerunOnFailure
+  template:
+    metadata:
+      annotations:
+        kubevirt.io/pci-topology-version: v3
+      labels:
+        network.kubevirt.io/headlessService: headless
+    spec:
+      architecture: amd64
+      domain:
+        devices:
+          autoattachPodInterface: false
+          disks:
+          - bootOrder: 1
+            cdrom:
+              bus: sata
+            name: cd-rom-coral-tahr-65
+          - bootOrder: 2
+            disk:
+              bus: virtio
+            name: rootdisk
+          interfaces:
+          - bootOrder: 3
+            macAddress: 02:92:de:b3:a9:cb
+            model: virtio
+            name: default
+            state: up
+        features:
+          smm:
+            enabled: true
+        firmware:
+          bootloader:
+            efi:
+              secureBoot: false
+          uuid: 528fb75b-7c3a-577e-a8a1-b4cf417e2eb5
+        machine:
+          type: pc-q35-rhel9.8.0
+      networks:
+      - multus:
+          networkName: vlan10
+        name: default
+      subdomain: headless
+      volumes:
+      - dataVolume:
+          name: archlinux-volume
+        name: rootdisk
+      - name: cd-rom-coral-tahr-65
+        persistentVolumeClaim:
+          claimName: archlinux-iso
