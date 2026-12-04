@@ -43,9 +43,22 @@ oc adm policy add-cluster-role-to-user cluster-admin troy
 oc delete secret kubeadmin -n kube-system
 ```
 
-## Set up csi-nfs storage via helm chart
+### Set up synology-csi for persistent storage
 
-## Install the LVM Storage Operator
+```bash
+oc apply -f synology-csi-scc.yaml
+oc create sa synology-csi-controller
+oc create sa synology-csi-node
+oc create sa synology-csi-snapshotter
+oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-controller
+oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-node
+oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-shapshotter
+helm upgrade --install synology-csi synology-csi-chart/synology-csi \
+  --version 0.11.3 \
+  --namespace synology-csi \
+  --create-namespace \
+  --values ~/projects/openshift/synology-csi/synology-csi-values.yaml
+```
 
 ## Set up image registry storage
 
@@ -90,14 +103,14 @@ helm upgrade --install cert-manager oci://quay.io/jetstack/charts/cert-manager \
   --namespace cert-manager \
   --create-namespace \
   --version v1.21.3 \
-  -f cert-manager-values.yaml
+  --values cert-manager-values.yaml
 ```
 
 #### Openshift
 
-Install via the OperatorHub in web console
+Install the operator via the OperatorHub in the web console.
 
-Update the dns to handle split horizon
+Override the dns to handle split horizon.
 
 ```bash
 oc patch certmanager cluster --type=merge -p='{
