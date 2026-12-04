@@ -11,7 +11,12 @@ clientInfoSecret:
   create: true
   name: "client-info-secret"
 storageClasses:
+  nfs-retain:
+    mountOptions:
+      - vers=4
   nfs-delete:
+    mountOptions:
+      - vers=4
     isDefault: true
   smb-delete:
     disabled: true
