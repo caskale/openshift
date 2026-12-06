@@ -42,22 +42,29 @@ oc adm policy add-cluster-role-to-user cluster-admin troy
 ```bash
 oc delete secret kubeadmin -n kube-system
 ```
+## Set up storage provisioners
 
-### Set up synology-csi for persistent storage
+### Set up csi-driver-nfs for nfs persistent storage
 
 ```bash
-oc apply -f synology-csi-scc.yaml
-oc create sa synology-csi-controller
-oc create sa synology-csi-node
-oc create sa synology-csi-snapshotter
-oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-controller
-oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-node
-oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-shapshotter
+oc new-project csi-driver-nfs
+oc adm policy add-scc-to-user privileged -z csi-nfs-controller-sa -n csi-driver-nfs
+oc adm policy add-scc-to-user privileged -z csi-nfs-node-sa -n csi-driver-nfs
+oc apply -f storageclass-csi-driver-nfs.yaml
+```
+
+### Set up synology-csi for nfs/iscsi persistent storage
+
+```bash
 helm upgrade --install synology-csi synology-csi-chart/synology-csi \
   --version 0.11.3 \
   --namespace synology-csi \
   --create-namespace \
   --values ~/projects/openshift/synology-csi/synology-csi-values.yaml
+oc apply -f synology-csi-scc.yaml
+oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-controller
+oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-node
+oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-shapshotter  
 ```
 
 ## Set up image registry storage
