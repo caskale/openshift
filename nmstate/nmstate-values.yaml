@@ -1,0 +1,17 @@
+nmstate:
+  enabled: true
+
+operator:
+  namespace: openshift-nmstate
+
+plugin:
+  # Console plugin image used by the operator on OpenShift. When empty (the
+  # default), no PLUGIN_IMAGE environment variable is rendered.
+  image: "quay.io/nmstate/nmstate-console-plugin:release-1.0.0"
+  namespace: openshift-nmstate
+
+handler:
+  namespace: openshift-nmstate
+
+monitoring:
+  namespace: openshift-monitoring
