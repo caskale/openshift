@@ -175,9 +175,9 @@ oc patch apiserver cluster \
 
 ### AlertManager Default Receiver
 
-SMTP smarthost: smtp.gmail.com:587  
-Auth username: CaskAle13c  
-Auth password (using LOGIN and PLAIN): use app password
+- SMTP smarthost: smtp.gmail.com:587  
+- Auth username: CaskAle13c  
+- Auth password (using LOGIN and PLAIN): use app password
 
 ### Set up persistent storage for cluster monitoring
 
