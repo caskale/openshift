@@ -1,0 +1,51 @@
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: csi-driver-nfs-delete
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "false"
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: brixton.ankersen.org
+  share:  /volume1/csi-driver-nfs
+  subDir: ${pvc.metadata.namespace}-${pvc.metadata.name}
+mountOptions:
+  - nfsvers=4.1
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+allowVolumeExpansion: true
+
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: csi-driver-nfs-retain
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "false"
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: brixton.ankersen.org
+  share:  /volume1/csi-driver-nfs
+  subDir: ${pvc.metadata.namespace}-${pvc.metadata.name}
+mountOptions:
+  - nfsvers=4.1
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+allowVolumeExpansion: True
+
+---
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+deletionPolicy: Delete
+driver: nfs.csi.k8s.io
+metadata:
+  name: csi-driver-nfs-delete
+
+---
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+deletionPolicy: Retain
+driver: nfs.csi.k8s.io
+metadata:
+  name: csi-driver-nfs-retain
