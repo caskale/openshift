@@ -47,7 +47,12 @@ oc delete secret kubeadmin -n kube-system
 ### Set up csi-driver-nfs for nfs persistent storage
 
 ```bash
-oc new-project csi-driver-nfs
+helm upgrade --install csi-driver-nfs csi-driver-nfs/csi-driver-nfs \
+  --version 4.13.6 \
+  --namespace csi-driver-nfs \
+  --create-namespace \
+  --values ~/projects/openshift/csi-driver-nfs/csi-driver-nfs-values.yaml
+  
 oc adm policy add-scc-to-user privileged -z csi-nfs-controller-sa -n csi-driver-nfs
 oc adm policy add-scc-to-user privileged -z csi-nfs-node-sa -n csi-driver-nfs
 oc apply -f storageclass-csi-driver-nfs.yaml
@@ -107,9 +112,9 @@ Details are at: <https://stephennimmo.com/2024/05/15/generating-lets-encrypt-cer
 
 ```bash
 helm upgrade --install cert-manager oci://quay.io/jetstack/charts/cert-manager \
+  --version v1.21.3 \
   --namespace cert-manager \
   --create-namespace \
-  --version v1.21.3 \
   --values cert-manager-values.yaml
 ```
 
