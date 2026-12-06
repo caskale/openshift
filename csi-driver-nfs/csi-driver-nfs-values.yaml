@@ -7,13 +7,11 @@ controller:
   replicas: 2
   strategyType: RollingUpdate
   revisionHistoryLimit: 2
-  runOnMaster: true
   runOnControlPlane: true
   enableSnapshotter: true
 
 externalSnapshotter:
   enabled: true
-  priorityClassName: system-cluster-critical
   deletionPolicy: Delete
   controller:
     replicas: 1
