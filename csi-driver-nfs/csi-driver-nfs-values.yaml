@@ -34,7 +34,7 @@ storageClass:
     server: brixton.ankersen.org
     share: /volume1/csi-driver-nfs
     subDir: ${pvc.metadata.namespace}-${pvc.metadata.name}
-#    mountPermissions: "0755"
+#    mountPermissions: "0775"
   reclaimPolicy: Delete
   volumeBindingMode: Immediate
   mountOptions:
