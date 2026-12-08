@@ -42,6 +42,7 @@ oc adm policy add-cluster-role-to-user cluster-admin troy
 ```bash
 oc delete secret kubeadmin -n kube-system
 ```
+
 ## Set up storage provisioners
 
 ### Set up csi-driver-nfs for nfs persistent storage
@@ -72,34 +73,20 @@ oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-node
 oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-shapshotter  
 ```
 
+### Set up local LVM persistent storage
+
 ## Set up image registry storage
 
-### If cluster is SNO, create the PVC in advance for LVM Storage
+### For a multinode cluster
 
 ```bash
-oc apply -f sno-image-registry-storage-pvc.yaml
+oc apply -f image-registry-storage.yaml
 ```
 
-### Modify the image registry configuration
+### For an SNO cluster, use local LVM storage
 
 ```bash
-oc edit configs.imageregistry.operator.openshift.io
-```
-
-For HA cluster:
-
-```bash
-oc patch configs.imageregistry.operator.openshift.io/cluster \
-  --type=merge \
-  --patch-file=image-registry-storage-patch.json
-```
-
-For SNO cluster:
-
-```bash
-oc patch configs.imageregistry.operator.openshift.io/cluster \
-  --type=merge \
-  --patch-file=sno-image-registry-storage-patch.json
+oc apply -f local-image-registry-storage.yaml
 ```
 
 ## Replace tls certificates with LetsEncrypt certificates
