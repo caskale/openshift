@@ -10,13 +10,21 @@ clientInfoSecret:
   # Whether to create the secret if the chart gets installed or not; ignored on updates.
   create: true
   name: "client-info-secret"
+node:
+  securityContext:
+    runAsUser: 0
+    privileged: true
 storageClasses:
   nfs-retain:
+    parameters:
+      mountPermissions: '0775'
     mountOptions:
-      - vers=4
+      - nfsvers=4
   nfs-delete:
+    parameters:
+      mountPermissions: '0775'
     mountOptions:
-      - vers=4
+      - nfsvers=4
     isDefault: true
   smb-delete:
     disabled: true
