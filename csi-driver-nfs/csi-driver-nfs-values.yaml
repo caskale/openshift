@@ -1,8 +1,5 @@
 customLabels: {}
 
-driver:
-  mountPermissions: 0
-
 controller:
   replicas: 2
   strategyType: RollingUpdate
