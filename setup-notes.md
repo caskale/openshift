@@ -63,7 +63,7 @@ oc apply -f storageclass-csi-driver-nfs.yaml
 
 ```bash
 helm upgrade --install synology-csi synology-csi-chart/synology-csi \
-  --version 0.11.3 \
+  --version 0.11.5 \
   --namespace synology-csi \
   --create-namespace \
   --values ~/projects/openshift/synology-csi/synology-csi-values.yaml
@@ -77,7 +77,7 @@ oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-shapshotter
 
 ## Set up image registry storage
 
-### For a multinode cluster
+### For a multi node cluster
 
 ```bash
 oc apply -f image-registry-storage.yaml
