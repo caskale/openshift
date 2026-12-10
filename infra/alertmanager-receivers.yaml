@@ -1,0 +1,37 @@
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: alertmanager-main
+  namespace: openshift-monitoring
+type: Opaque
+stringData:
+  alertmanager.yaml: |
+    global:
+      resolve_timeout: 5m
+      smtp_smarthost: 'smtp.gmail.com:587'
+      smtp_from: ''
+      smtp_auth_username: ''
+      smtp_auth_password: ''
+      smtp_require_tls: true
+    route:
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 12h
+      receiver: default
+      routes:
+        - matchers:
+            - alertname=Watchdog
+          repeat_interval: 2m
+          receiver: watchdog
+        - receiver: critical
+          matchers:
+            - severity=critical
+    receivers:
+      - name: default
+        email_configs:
+          - to: ''
+      - name: watchdog
+      - name: critical
+        email_configs:
+          - to: ''
