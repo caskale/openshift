@@ -107,7 +107,7 @@ helm upgrade --install cert-manager oci://quay.io/jetstack/charts/cert-manager \
   --version v1.21.3 \
   --namespace cert-manager \
   --create-namespace \
-  --values cert-manager-values.yaml
+  --values  ~/projects/openshift/cert-manager/cert-manager-values.yaml
 ```
 
 #### Openshift
@@ -139,16 +139,10 @@ oc create secret generic cloudflare-api-token-secret \
   --from-literal=api-token=<cloudflare-token>
 ```
 
-### Create a LetsEncrypt ClusterIssuer
+### Create cluster issuer, ingress certificate, and api certificate
 
 ```bash
-oc apply -f letsencrypt-cluster-issuer.yaml
-```
-
-### Create ingress and api certificates
-
-```bash
-oc apply -f ankersen-org-certificates.yaml
+oc apply -f ~/projects/openshift/cert-manager/ankersen-org-certificates.yaml
 ```
 
 ### Update the default IngressController to use the LetsEncrypt wildcard certificate
