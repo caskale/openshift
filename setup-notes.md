@@ -76,6 +76,7 @@ oc adm policy add-scc-to-user synology-csi-scc -z synology-csi-node -n synology-
 
 ## Set up image registry storage
 
+### Config defaults 
 - managementState: Removed
 - replicas: 1
 - rolloutStrategy: RollingUpdate
