@@ -22,4 +22,4 @@ spec:
   rolloutStrategy: Recreate
   storage:
     pvc:
-      claim: openshift-image-registry
+      claim: image-registry-storage
