@@ -10,10 +10,16 @@ clientInfoSecret:
   # Whether to create the secret if the chart gets installed or not; ignored on updates.
   create: true
   name: "client-info-secret"
+
+images:
+  plugin:
+    tag: v1.3.1
+
 node:
   securityContext:
     runAsUser: 0
     privileged: true
+
 storageClasses:
   nfs-retain:
     parameters:
