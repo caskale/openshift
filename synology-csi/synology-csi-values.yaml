@@ -21,18 +21,25 @@ node:
     privileged: true
 
 storageClasses:
+
+  iscsi-block-delete:
+    reclaimPolicy: Delete
+
+  iscsi-retain:
+    disabled: true
+
   nfs-retain:
-    parameters:
-      mountPermissions: '0775'
-    mountOptions:
-      - nfsvers=4
+    disabled: true
+
   nfs-delete:
     parameters:
-      mountPermissions: '0775'
+      mountPermissions: '0777'
     mountOptions:
       - nfsvers=4
     isDefault: true
+
   smb-delete:
     disabled: true
+
   smb-retain:
     disabled: true

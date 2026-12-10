@@ -56,31 +56,35 @@ helm upgrade --install csi-driver-nfs csi-driver-nfs/csi-driver-nfs \
   
 oc adm policy add-scc-to-user privileged -z csi-nfs-controller-sa -n csi-driver-nfs
 oc adm policy add-scc-to-user privileged -z csi-nfs-node-sa -n csi-driver-nfs
-oc apply -f storageclass-csi-driver-nfs.yaml
 ```
 
 ### Set up synology-csi for nfs/iscsi persistent storage
 
 ```bash
 helm upgrade --install synology-csi synology-csi-chart/synology-csi \
-  --version 0.11.5 \
+  --version 0.11.4 \
   --namespace synology-csi \
   --create-namespace \
   --values ~/projects/openshift/synology-csi/synology-csi-values.yaml
-oc apply -f synology-csi-scc.yaml
-oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-controller
-oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-node
-oc adm policy add-scc-to-user synology-csi-scc.yaml -z synology-csi-shapshotter  
+
+oc apply -f ~/projects/openshift/synology-csi/synology-csi-scc.yaml
+
+oc adm policy add-scc-to-user synology-csi-scc -z synology-csi-node -n synology-csi
 ```
 
 ### Set up local LVM persistent storage
 
 ## Set up image registry storage
 
+- managementState: Removed
+- replicas: 1
+- rolloutStrategy: RollingUpdate
+- storage: {}
+
 ### For a multi node cluster
 
 ```bash
-oc apply -f image-registry-storage.yaml
+oc apply -f ~/projects/openshift/infra/image-registry-storage.yaml
 ```
 
 ### For an SNO cluster, use local LVM storage

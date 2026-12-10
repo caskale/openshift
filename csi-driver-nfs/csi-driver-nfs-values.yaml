@@ -31,11 +31,11 @@ storageClass:
     server: brixton.ankersen.org
     share: /volume1/csi-driver-nfs
     subDir: ${pvc.metadata.namespace}-${pvc.metadata.name}
-#    mountPermissions: "0775"
+    mountPermissions: "0777"
   reclaimPolicy: Delete
   volumeBindingMode: Immediate
   mountOptions:
-    - nfsvers=4.1
+    - nfsvers=4
 
 ## StorageClass resources for creating multiple storage classes:
 ## If you want multiple storage classes with different configurations, use this instead of storageClass above
