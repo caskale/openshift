@@ -1,5 +1,3 @@
-customLabels: {}
-
 controller:
   replicas: 2
   strategyType: RollingUpdate
