@@ -62,7 +62,7 @@ oc adm policy add-scc-to-user privileged -z csi-nfs-node-sa -n csi-driver-nfs
 
 ```bash
 helm upgrade --install synology-csi synology-csi-chart/synology-csi \
-  --version 0.11.4 \
+  --version 0.11.5 \
   --namespace synology-csi \
   --create-namespace \
   --values ~/projects/openshift/synology-csi/synology-csi-values.yaml
