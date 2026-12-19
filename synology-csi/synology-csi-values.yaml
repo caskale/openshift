@@ -4,25 +4,37 @@ clientInfoSecret:
   clients:
     - host: brixton.ankersen.org      # the IP address of the Diskstation
       https: true                     # whether the port expects HTTPS or not
-      password: HeUJay*tJxjVmshjK6fc  # the password of the dedicated CSI user
+      password: <password>            # the password of the dedicated CSI user
       port: 5001                      # the port for connecting to the Diskstation Manager application
       username: ocp-admin             # the name of the dedicated CSI user
   # Whether to create the secret if the chart gets installed or not; ignored on updates.
   create: true
-  name: "client-info-secret"
+  name: client-info-secret
+
+fullnameOverride: synology-csi
+
+imagePullSecrets:
+  - name: redhat-connect-pull-secret
 
 images:
   plugin:
-    tag: v1.3.1
+    image: registry.connect.redhat.com/synology/synology-csi
+    tag: v1.4.0
 
 storageClasses:
+  iscsi-delete:
+    parameters:
+      fstype: xfs
+    reclaimPolicy: Delete
+    isDefault: true
 
   nfs-delete:
     parameters:
       mountPermissions: '0777'
     mountOptions:
       - nfsvers=4
-    isDefault: true
+    reclaimPolicy: Delete
+    isDefault: false
 
   iscsi-retain:
     disabled: true

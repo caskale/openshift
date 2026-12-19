@@ -60,16 +60,39 @@ oc adm policy add-scc-to-user privileged -z csi-nfs-node-sa -n csi-driver-nfs
 
 ### Set up synology-csi for nfs/iscsi persistent storage
 
+#### Create the synology-csi project and enable priveleged pods
+
 ```bash
+oc new-project synology-csi
+oc label ns synology-csi pod-security.kubernetes.io/enforce=privileged --overwrite
+```
+#### Create the secret to enable access to the RedHat registry
+
+```bash
+oc create secret docker-registry redhat-connect-pull-secret \
+  --docker-server=registry.connect.redhat.com \
+  --docker-username='<SERVICE_ACCOUNT_USERNAME>' \
+  --docker-password='<SERVICE_ACCOUNT_TOKEN>' \
+  -n synology-csi
+oc secrets link synology-csi-node redhat-connect-pull-secret --for=pull -n synology-csi  
+oc secrets link synology-csi-controller redhat-connect-pull-secret --for=pull -n synology-csi  
+
+```
+#### Bind Service Accounts to a priveleged Security Context Constraint (scc)
+```bash
+oc apply -f ~/projects/openshift/synology-csi/synology-csi-scc.yaml
+oc adm policy add-scc-to-user privileged -z synology-csi-node -n synology-csi
+oc adm policy add-scc-to-user privileged -z synology-csi-controller -n synology-csi
+# oc adm policy add-scc-to-user privileged -z synology-csi-snapshotter -n synology-csi
+```
+
+#### Install the helm chart
+```bash
+helm repo add synology-csi-chart https://christian-schlichtherle.github.io/synology-csi-chart
 helm upgrade --install synology-csi synology-csi-chart/synology-csi \
   --version 0.11.5 \
   --namespace synology-csi \
-  --create-namespace \
   --values ~/projects/openshift/synology-csi/synology-csi-values.yaml
-
-oc apply -f ~/projects/openshift/synology-csi/synology-csi-scc.yaml
-
-oc adm policy add-scc-to-user synology-csi-scc -z synology-csi-node -n synology-csi
 ```
 
 ### Set up local LVM persistent storage
