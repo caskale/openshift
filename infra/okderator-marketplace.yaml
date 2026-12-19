@@ -1,0 +1,10 @@
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: okderators
+  namespace: openshift-marketplace
+spec:
+  displayName: OKDerators
+  image: 'quay.io/okderators/catalog-index:latest'
+  publisher: OKD Community
+  sourceType: grpc
