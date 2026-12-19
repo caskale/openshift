@@ -17,19 +17,19 @@ externalSnapshotter:
 
 volumeSnapshotClass:
   create: true
-  name: csi-driver-nfs-delete
+  name: csi-nfs-delete
   deletionPolicy: Delete
 
 storageClass:
   create: true
-  name: csi-driver-nfs-delete
+  name: csi-nfs-delete
 #  annotations:
 #     storageclass.kubernetes.io/is-default-class: "true"
   parameters:
     server: brixton.ankersen.org
     share: /volume1/csi-driver-nfs
     subDir: ${pvc.metadata.namespace}-${pvc.metadata.name}
-    mountPermissions: "0777"
+    mountPermissions: "0775"
   reclaimPolicy: Delete
   volumeBindingMode: Immediate
   mountOptions:
