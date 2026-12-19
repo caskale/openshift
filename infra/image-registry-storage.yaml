@@ -10,7 +10,7 @@ spec:
   resources:
     requests:
       storage: 100Gi
-  storageClassName: synology-csi-nfs-delete
+  storageClassName: csi-driver-nfs-delete
 
 ---
 apiVersion: imageregistry.operator.openshift.io/v1
