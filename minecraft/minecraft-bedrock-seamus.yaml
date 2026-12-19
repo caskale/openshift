@@ -27,7 +27,7 @@ data:
   #
   ## Changing these will have a security impact
   #ONLINE_MODE: "true" # Options: true, false (removes Xbox Live account requirements)
-  #WHITE_LIST: "false" # If enabled, need to provide a whitelist.json by your own means. 
+  #WHITE_LIST: "false" # If enabled, need to provide a whitelist.json by your own means.
   #
   ## Changing these will have a performance impact
   VERSION: "latest"
@@ -99,21 +99,21 @@ spec:
           requests:
             storage: 1Gi
 ---
-apiVersion: v1
-kind: Service
-metadata:
-  name: bedrock-server-seamus
-spec:
-  selector:
-    app: bedrock-server-seamus
-  ports:
-    - protocol: UDP
-      port: 30132
-      targetPort: 30132
-      nodePort: 30132
-  ipFamily: IPv4
-  # Use LoadBalancer if running on a provider that supports that
-#  type: LoadBalancer
-  # or use NodePort on a non-managed system;
-  # however, you'll need to lookup port assigned to the service
-  type: NodePort
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: bedrock-server-seamus
+# spec:
+#   selector:
+#     app: bedrock-server-seamus
+#   ports:
+#     - protocol: UDP
+#       port: 30132
+#       targetPort: 30132
+#       nodePort: 30132
+#   ipFamily: IPv4
+#   # Use LoadBalancer if running on a provider that supports that
+# #  type: LoadBalancer
+#   # or use NodePort on a non-managed system;
+#   # however, you'll need to lookup port assigned to the service
+#   type: NodePort
