@@ -4,7 +4,7 @@ clientInfoSecret:
   clients:
     - host: brixton.ankersen.org      # the IP address of the Diskstation
       https: true                     # whether the port expects HTTPS or not
-      password: <password>            # the password of the dedicated CSI user
+      password: 'YCikg_wfnz!6HztGt79!'            # the password of the dedicated CSI user
       port: 5001                      # the port for connecting to the Diskstation Manager application
       username: ocp-admin             # the name of the dedicated CSI user
   # Whether to create the secret if the chart gets installed or not; ignored on updates.
@@ -26,18 +26,20 @@ storageClasses:
     parameters:
       fstype: xfs
     reclaimPolicy: Delete
-    isDefault: true
+    isDefault: false
+
+  iscsi-retain:
+    disabled: true
+    reclaimPolicy: Retain
 
   nfs-delete:
+    disabled: true
     parameters:
       mountPermissions: '0777'
     mountOptions:
       - nfsvers=4
     reclaimPolicy: Delete
     isDefault: false
-
-  iscsi-retain:
-    disabled: true
 
   nfs-retain:
     disabled: true
@@ -47,3 +49,12 @@ storageClasses:
 
   smb-retain:
     disabled: true
+
+volumeSnapshotClasses:
+  delete:
+    disabled: false
+    reclaimPolicy: Delete
+
+  retain:
+    disabled: true
+    reclaimPolicy: Retain

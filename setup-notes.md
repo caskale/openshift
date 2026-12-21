@@ -75,15 +75,16 @@ oc create secret docker-registry redhat-connect-pull-secret \
   --docker-password='<SERVICE_ACCOUNT_TOKEN>' \
   -n synology-csi
 oc secrets link synology-csi-node redhat-connect-pull-secret --for=pull -n synology-csi  
-oc secrets link synology-csi-controller redhat-connect-pull-secret --for=pull -n synology-csi  
-
+oc secrets link synology-csi-controller redhat-connect-pull-secret --for=pull -n synology-csi
+oc secrets link synology-csi-snapshotter redhat-connect-pull-secret --for=pull -n synology-csi
 ```
+
 #### Bind Service Accounts to a priveleged Security Context Constraint (scc)
 ```bash
 oc apply -f ~/projects/openshift/synology-csi/synology-csi-scc.yaml
 oc adm policy add-scc-to-user privileged -z synology-csi-node -n synology-csi
 oc adm policy add-scc-to-user privileged -z synology-csi-controller -n synology-csi
-# oc adm policy add-scc-to-user privileged -z synology-csi-snapshotter -n synology-csi
+oc adm policy add-scc-to-user privileged -z synology-csi-snapshotter -n synology-csi
 ```
 
 #### Install the helm chart

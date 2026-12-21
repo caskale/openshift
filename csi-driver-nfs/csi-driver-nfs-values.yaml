@@ -1,63 +1,29 @@
 controller:
   replicas: 2
   strategyType: RollingUpdate
-  revisionHistoryLimit: 2
-  runOnControlPlane: true
-  enableSnapshotter: true
-
-externalSnapshotter:
-  enabled: true
-  deletionPolicy: Delete
-  controller:
-    replicas: 1
-    strategyType: Recreate
-    revisionHistoryLimit: 2
-  customResourceDefinitions:
-    enabled: false
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - topologyKey: kubernetes.io/hostname
+          labelSelector:
+            matchLabels:
+              app: csi-nfs-controller
 
 volumeSnapshotClass:
   create: true
   name: csi-nfs-delete
   deletionPolicy: Delete
 
-storageClass:
-  create: true
-  name: csi-nfs-delete
-#  annotations:
-#     storageclass.kubernetes.io/is-default-class: "true"
-  parameters:
-    server: brixton.ankersen.org
-    share: /volume1/csi-driver-nfs
-    subDir: ${pvc.metadata.namespace}-${pvc.metadata.name}
-    mountPermissions: "0775"
-  reclaimPolicy: Delete
-  volumeBindingMode: Immediate
-  mountOptions:
-    - nfsvers=4
-
-## StorageClass resources for creating multiple storage classes:
-## If you want multiple storage classes with different configurations, use this instead of storageClass above
-# storageClasses:
-#   - name: nfs-delete
-#     annotations:
-#       storageclass.kubernetes.io/is-default-class: "true"
-#     parameters:
-#       server: nfs-server.default.svc.cluster.local
-#       share: /
-#       # subDir:
-#       # mountPermissions: "0"
-#       # csi.storage.k8s.io/provisioner-secret is only needed for providing mountOptions in DeleteVolume
-#       # csi.storage.k8s.io/provisioner-secret-name: "mount-options"
-#       # csi.storage.k8s.io/provisioner-secret-namespace: "default"
-#     reclaimPolicy: Delete
-#     volumeBindingMode: Immediate
-#     mountOptions:
-#       - nfsvers=4.1
-#   - name: nfs-retain
-#     parameters:
-#       server: nfs-server.default.svc.cluster.local
-#       share: /
-#     reclaimPolicy: Retain
-#     volumeBindingMode: Immediate
-#     mountOptions:
-#       - nfsvers=4.1
+storageClasses:
+  - name: csi-nfs-delete
+    annotations:
+      storageclass.kubernetes.io/is-default-class: 'false'
+    parameters:
+      server: brixton.ankersen.org
+      share: /volume1/csi-driver-nfs
+      subDir: ${pvc.metadata.namespace}-${pvc.metadata.name}
+      mountPermissions: "0775"
+    reclaimPolicy: Delete
+    volumeBindingMode: Immediate
+    mountOptions:
+      - nfsvers=4
